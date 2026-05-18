@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><link rel="stylesheet" href="popup.css"><title>UpSource</title></head>
+<body><div id="app">
+  <header class="header">
+    <div class="header-brand"><div class="logo">⚡</div><div><h1 class="brand-name">UpSource</h1><p class="brand-tag">CV Capture</p></div></div>
+    <button id="settingsBtn" class="icon-btn" title="Settings">⚙️</button>
+  </header>
+  <div id="authBar" class="auth-bar"><span id="authText">Checking...</span></div>
+
+  <div id="loginPanel" style="display:none">
+    <div style="padding:16px">
+      <h3 style="font-size:14px;font-weight:700;margin-bottom:12px">Login to UpSource</h3>
+      <div class="settings-field"><label>Email</label><input id="loginEmail" type="email" placeholder="you@posterity.in"/></div>
+      <div class="settings-field"><label>Password</label><input id="loginPassword" type="password" placeholder="Password"/></div>
+      <div id="loginError" style="color:#d94545;font-size:12px;padding:4px 0;display:none"></div>
+      <button id="loginBtn" class="save-btn" style="margin:12px 0 0;width:100%">Sign In</button>
+    </div>
+  </div>
+
+  <div id="mainContent">
+    <div id="notNaukri" class="state-card" style="display:none"><div class="state-icon">🔍</div><h3>Open a Naukri profile</h3><p>Navigate to a candidate on Resdex, then save to UpSource.</p></div>
+
+    <div id="profileReady" style="display:none">
+      <div class="preview-card">
+        <h3 id="previewName" class="preview-name">—</h3>
+        <p id="previewDesignation" class="preview-sub">—</p>
+        <div class="preview-grid">
+          <div class="preview-item"><span class="preview-label">Email</span><span id="previewEmail" class="preview-value">—</span></div>
+          <div class="preview-item"><span class="preview-label">Mobile</span><span id="previewMobile" class="preview-value">—</span></div>
+          <div class="preview-item"><span class="preview-label">Location</span><span id="previewLocation" class="preview-value">—</span></div>
+          <div class="preview-item"><span class="preview-label">Experience</span><span id="previewExp" class="preview-value">—</span></div>
+          <div class="preview-item"><span class="preview-label">Employer</span><span id="previewEmployer" class="preview-value">—</span></div>
+          <div class="preview-item"><span class="preview-label">CTC</span><span id="previewCtc" class="preview-value">—</span></div>
+        </div>
+        <div id="previewSkills" class="preview-skills"></div>
+        <div id="cvBadge" class="cv-badge" style="display:none"></div>
+        <div id="workCount" class="work-count" style="display:none"></div>
+      </div>
+      <button id="saveBtn" class="save-btn"><span>💾</span> Save to UpSource</button>
+    </div>
+
+    <div id="saving" class="state-card" style="display:none"><div class="spinner"></div><h3>Saving...</h3><p>Running deduplication checks</p></div>
+    <div id="success" class="state-card" style="display:none"><div class="state-icon success">✅</div><h3 id="successTitle">Saved!</h3><p id="successMessage"></p><a id="viewLink" href="#" class="view-link" target="_blank">View in UpSource →</a></div>
+
+    <!-- DUPLICATE: now shows changes + update button -->
+    <div id="duplicate" style="display:none">
+      <div class="dupe-header">
+        <div class="state-icon warning" style="font-size:24px;margin-bottom:4px">🔄</div>
+        <h3 style="font-size:14px;font-weight:700;margin:0">Already in UpSource</h3>
+        <p id="dupeMessage" style="font-size:12px;color:#7a746a;margin:4px 0 0"></p>
+      </div>
+      <div id="dupeChanges" class="dupe-changes"></div>
+      <div style="padding:0 12px 12px;display:flex;gap:8px">
+        <button id="updateBtn" class="save-btn" style="flex:1;margin:0;background:#2d9d6f">🔄 Update Profile</button>
+        <a id="dupeLink" href="#" class="retry-btn" target="_blank" style="text-align:center;flex:0.6;margin:0;font-size:12px;display:flex;align-items:center;justify-content:center">View →</a>
+      </div>
+    </div>
+
+    <div id="updated" class="state-card" style="display:none">
+      <div class="state-icon success">✅</div>
+      <h3 id="updatedTitle">Updated!</h3>
+      <p id="updatedMessage" style="font-size:12px;color:#7a746a"></p>
+      <a id="updatedLink" href="#" class="view-link" target="_blank">View updated profile →</a>
+    </div>
+
+    <div id="error" class="state-card" style="display:none"><div class="state-icon error">❌</div><h3>Failed</h3><p id="errorMessage"></p><button id="retryBtn" class="retry-btn">Try Again</button></div>
+  </div>
+
+  <div id="settingsPanel" style="display:none">
+    <h3 class="settings-title">Settings</h3>
+    <div class="settings-field"><label>Server URL</label><input id="serverUrlInput" type="url" placeholder="http://localhost:3000"/></div>
+    <div class="settings-actions"><button id="saveSettings" class="save-btn small">Save</button><button id="cancelSettings" class="retry-btn small">Cancel</button></div>
+  </div>
+</div>
+<script src="popup.js"></script></body></html>
