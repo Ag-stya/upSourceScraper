@@ -6,7 +6,7 @@ import { useSession } from 'next-auth/react';
 import {
   LayoutDashboard, Search, UserPlus, Users, Copy, Download,
   Shield, Activity, ChevronLeft, ChevronRight, Zap,
-  TrendingUp,
+  TrendingUp, Mail,
 } from 'lucide-react';
 import { useState } from 'react';
 import clsx from 'clsx';
@@ -22,7 +22,8 @@ const navItems = [
 const adminItems = [
   { label: 'Manage Users', href: '/admin/users', icon: Users },
   { label: 'Activity Logs', href: '/admin/logs', icon: Activity },
-  { label: 'Recruiter Stats', href: '/admin/recruiter-stats', icon: TrendingUp },
+  { label: 'Email Reports', href: '/admin/reports', icon: Mail },
+    { label: 'Recruiter Stats', href: '/admin/recruiter-stats', icon: TrendingUp, Mail },
 ];
 
 export default function Sidebar() {

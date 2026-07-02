@@ -22,7 +22,7 @@ function configureMongoDns() {
  
   try {
  
-    if (process.platform === 'win32') {
+    if (true) {
  
       dns.setServers(['8.8.8.8', '1.1.1.1']);
  
