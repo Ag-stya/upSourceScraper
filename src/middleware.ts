@@ -12,6 +12,6 @@ export const config = {
     '/candidates/:path*',
     '/duplicates/:path*',
     '/export/:path*',
-    '/admin/:path*', '/profile',
+    '/admin/:path*', '/profile', '/my-captures',
   ],
 };

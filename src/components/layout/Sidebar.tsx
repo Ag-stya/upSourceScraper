@@ -6,7 +6,7 @@ import { useSession } from 'next-auth/react';
 import {
   LayoutDashboard, Search, UserPlus, Users, Copy, Download,
   Shield, Activity, ChevronLeft, ChevronRight, Zap,
-  TrendingUp, Mail,
+  TrendingUp, Mail, ClipboardList,
 } from 'lucide-react';
 import { useState } from 'react';
 import clsx from 'clsx';
@@ -17,6 +17,7 @@ const navItems = [
   { label: 'Add Candidate', href: '/candidates/add', icon: UserPlus },
   { label: 'Duplicate Review', href: '/duplicates', icon: Copy },
   { label: 'Export', href: '/export', icon: Download },
+  { label: 'My Captures', href: '/my-captures', icon: ClipboardList },
 ];
 
 const adminItems = [
